@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Registro Pro | Reto Complejo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, 'Segoe UI', 'Inter', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #f5f7fc 0%, #eef2f5 100%);
+            min-height: 100vh;
+            padding: 1.5rem;
+            color: #1a2c3e;
+        }
+
+        /* contenedor principal */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.96);
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.15);
+            overflow: hidden;
+            backdrop-filter: blur(0px);
+            transition: all 0.2s ease;
+        }
+
+        /* HEADER SEMÁNTICO */
+        header {
+            background: #1e3a5f;
+            background: linear-gradient(135deg, #0f2b3f, #1a4a6f);
+            padding: 2rem 2rem 1.8rem;
+            text-align: center;
+            color: white;
+        }
+        header h1 {
+            font-size: 1.9rem;
+            letter-spacing: -0.3px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        header h1::before {
+            content: "✨";
+            font-size: 1.9rem;
+        }
+        header p {
+            margin-top: 0.6rem;
+            opacity: 0.9;
+            font-weight: 400;
+            font-size: 0.95rem;
+        }
+
+        /* MAIN FORMULARIO */
+        main {
+            padding: 2rem 2rem 1.8rem;
+        }
+
+        .form-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.6rem;
+        }
+
+        /* grupos de formulario */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #1e4663;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        label i {
+            font-weight: normal;
+            font-size: 1.1rem;
+        }
+
+        input, select, datalist, .input-simul {
+            font-family: inherit;
+            font-size: 1rem;
+            padding: 0.85rem 1rem;
+            border: 1.5px solid #dce5ef;
+            border-radius: 1rem;
+            background: #ffffff;
+            transition: 0.2s;
+            outline: none;
+            width: 100%;
+        }
+        input:focus, select:focus, .input-simul:focus-within {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+        }
+
+        /* color input personalización */
+        input[type="color"] {
+            height: 52px;
+            padding: 0.3rem;
+            cursor: pointer;
+            background: #fef9e8;
+        }
+
+        .color-preview {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 6px;
+        }
+        .color-value {
+            background: #eef2f7;
+            padding: 0.3rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-family: monospace;
+        }
+
+        /* imagen de perfil */
+        .profile-area {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.5rem;
+            background: #f8fafd;
+            padding: 1rem 1.2rem;
+            border-radius: 1.5rem;
+            border: 1px solid #e2edf7;
+        }
+        .profile-img-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .profile-img-wrapper img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+            background: #f0f2f5;
+        }
+        .profile-upload {
+            flex: 1;
+            min-width: 160px;
+        }
+        .profile-upload .btn-file {
+            background: #eef2ff;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-block;
+            transition: 0.2s;
+            border: 1px solid #cbdbe3;
+        }
+        .profile-upload .btn-file:hover {
+            background: #e0e7ff;
+        }
+        input[type="file"] {
+            display: none;
+        }
+        .helper-text {
+            font-size: 0.75rem;
+            color: #5d6f83;
+            margin-top: 0.2rem;
+        }
+
+        /* mensajes de error */
+        .error-msg {
+            color: #d1453b;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* botón */
+        .btn-submit {
+            background: linear-gradient(100deg, #1f5e3a, #2b7a4b);
+            color: white;
+            border: none;
+            padding: 1rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 2rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 0.6rem;
+            box-shadow: 0 5px 12px rgba(33,101,72,0.3);
+        }
+        .btn-submit:hover {
+            background: linear-gradient(100deg, #1a4f31, #236b41);
+            transform: scale(0.99);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #eef2f5;
+            text-align: center;
+            padding: 1.2rem;
+            font-size: 0.8rem;
+            color: #4a627a;
+            border-top: 1px solid #dce5ef;
+        }
+
+        /* responsivo: mobile first */
+        @media (max-width: 640px) {
+            body {
+                padding: 0.8rem;
+            }
+            main {
+                padding: 1.5rem;
+            }
+            header h1 {
+                font-size: 1.5rem;
+            }
+            .profile-area {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .profile-upload {
+                width: 100%;
+                text-align: center;
+            }
+            .form-group {
+                gap: 0.3rem;
+            }
+            input, select {
+                padding: 0.7rem 0.9rem;
+            }
+        }
+
+        /* layout de 2 columnas para pantallas grandes */
+        @media (min-width: 768px) {
+            .form-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.8rem 2rem;
+            }
+            .full-width {
+                grid-column: span 2;
+            }
+            .profile-area {
+                grid-column: span 2;
+            }
+            .btn-submit {
+                grid-column: span 2;
+            }
+        }
+        hr {
+            margin: 0.5rem 0;
+            border-color: #e7edf4;
+        }
+        small {
+            color: #5f7f9e;
+        }
+        .required-star::after {
+            content: "*";
+            color: #e03a3a;
+            margin-left: 4px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Registro de Usuario</h1>
+        <p>Completa todos los campos · Verificación avanzada</p>
+    </header>
+
+    <main>
+        <form id="registroForm" action="#" method="post" novalidate>
+            <div class="form-grid">
+                <!-- Nombre completo (adicional mejora experiencia) -->
+                <div class="form-group">
+                    <label class="required-star">👤 Nombre completo</label>
+                    <input type="text" id="fullname" placeholder="Ej: Ana María López" required>
+                    <div class="error-msg" id="nameError"></div>
+                </div>
+
+                <!-- Correo electrónico -->
+                <div class="form-group">
+                    <label class="required-star">📧 Correo electrónico</label>
+                    <input type="email" id="email" placeholder="usuario@ejemplo.com" required>
+                    <div class="error-msg" id="emailError"></div>
+                </div>
+
+                <!-- Contraseña con validación mín 8 caracteres -->
+                <div class="form-group">
+                    <label class="required-star">🔒 Contraseña</label>
+                    <input type="password" id="password" placeholder="Mínimo 8 caracteres" autocomplete="new-password" required>
+                    <div class="error-msg" id="passwordError"></div>
+                    <div class="helper-text">🔐 La contraseña debe tener al menos 8 caracteres</div>
+                </div>
+
+                <!-- Confirmar contraseña (mejor UX) -->
+                <div class="form-group">
+                    <label class="required-star">✓ Confirmar contraseña</label>
+                    <input type="password" id="confirmPassword" placeholder="Repite la contraseña" required>
+                    <div class="error-msg" id="confirmError"></div>
+                </div>
+
+                <!-- Fecha de nacimiento (type="date") -->
+                <div class="form-group">
+                    <label class="required-star">🎂 Fecha de nacimiento</label>
+                    <input type="date" id="birthdate" required>
+                    <div class="error-msg" id="dateError"></div>
+                </div>
+
+                <!-- Selector de color favorito (type="color") -->
+                <div class="form-group">
+                    <label>🎨 Color favorito</label>
+                    <input type="color" id="favColor" value="#3b82f6">
+                    <div class="color-preview">
+                        <span>Color seleccionado: </span>
+                        <span class="color-value" id="colorHex">#3b82f6</span>
+                    </div>
+                </div>
+
+                <!-- País con datalist (lista sugerida) -->
+                <div class="form-group">
+                    <label class="required-star">🌍 País de residencia</label>
+                    <input list="paisesList" id="country" name="country" placeholder="Escribe o selecciona" autocomplete="off" required>
+                    <datalist id="paisesList">
+                        <option value="Argentina">
+                        <option value="Bolivia">
+                        <option value="Brasil">
+                        <option value="Canadá">
+                        <option value="Chile">
+                        <option value="Colombia">
+                        <option value="Costa Rica">
+                        <option value="Cuba">
+                        <option value="Ecuador">
+                        <option value="El Salvador">
+                        <option value="España">
+                        <option value="Estados Unidos">
+                        <option value="Guatemala">
+                        <option value="Honduras">
+                        <option value="México">
+                        <option value="Nicaragua">
+                        <option value="Panamá">
+                        <option value="Paraguay">
+                        <option value="Perú">
+                        <option value="Puerto Rico">
+                        <option value="República Dominicana">
+                        <option value="Uruguay">
+                        <option value="Venezuela">
+                        <option value="Alemania">
+                        <option value="Francia">
+                        <option value="Italia">
+                        <option value="Japón">
+                    </datalist>
+                    <div class="error-msg" id="countryError"></div>
+                    <div class="helper-text">Sugerencias disponibles al escribir</div>
+                </div>
+
+                <!-- Imagen de perfil con placeholder + carga personalizada -->
+                <div class="profile-area full-width">
+                    <div class="profile-img-wrapper">
+                        <img id="profileImg" src="https://picsum.photos/id/64/150/150" alt="Foto de perfil predeterminada">
+                        <span style="font-size: 0.7rem; color:#4b6a8b;">Avatar de ejemplo</span>
+                    </div>
+                    <div class="profile-upload">
+                        <label class="btn-file">
+                            📸 Subir tu foto de perfil
+                            <input type="file" id="profileUpload" accept="image/jpeg, image/png, image/jpg, image/webp">
+                        </label>
+                        <p class="helper-text">PNG, JPG, hasta 2MB (solo previsualización local)</p>
+                        <p class="helper-text" style="margin-top: 6px;">✨ Puedes usar la imagen de placeholder por defecto</p>
+                    </div>
+                </div>
+
+                <!-- Botón de envío (ocupa ambas columnas) -->
+                <button type="submit" class="btn-submit full-width">✅ Registrar usuario</button>
+            </div>
+        </form>
+    </main>
+
+    <footer>
+        <p>© 2025 Reto Complejo - Interfaz de Registro Pro | Validación de contraseña, datalist, diseño responsivo</p>
+        <p>🎯 Todos los campos requeridos · Fecha nacimiento · Selector color · Imagen de perfil integrada</p>
+    </footer>
+</div>
+
+<script>
+    (function() {
+        const form = document.getElementById('registroForm');
+        
+        // Elementos
+        const fullnameInput = document.getElementById('fullname');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const confirmInput = document.getElementById('confirmPassword');
+        const birthdateInput = document.getElementById('birthdate');
+        const countryInput = document.getElementById('country');
+        const favColorInput = document.getElementById('favColor');
+        const colorHexSpan = document.getElementById('colorHex');
+        
+        // contenedores error
+        const nameError = document.getElementById('nameError');
+        const emailError = document.getElementById('emailError');
+        const passwordError = document.getElementById('passwordError');
+        const confirmError = document.getElementById('confirmError');
+        const dateError = document.getElementById('dateError');
+        const countryError = document.getElementById('countryError');
+        
+        // Imagen preview
+        const profileImg = document.getElementById('profileImg');
+        const profileUpload = document.getElementById('profileUpload');
+        
+        // Actualizar el hex del color favorito dinámicamente
+        function updateColorPreview() {
+            const colorValue = favColorInput.value;
+            colorHexSpan.textContent = colorValue;
+            colorHexSpan.style.backgroundColor = colorValue + '30';
+        }
+        favColorInput.addEventListener('input', updateColorPreview);
+        updateColorPreview();
+        
+        // Previsualización imagen de perfil al cargar archivo (placeholder + carga)
+        profileUpload.addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                // Validar tipo
+                if (!file.type.startsWith('image/')) {
+                    alert('Por favor selecciona un archivo de imagen válido.');
+                    profileUpload.value = '';
+                    return;
+                }
+                // Limitar tamaño a 2MB para buena experiencia
+                if (file.size > 2 * 1024 * 1024) {
+                    alert('La imagen es muy grande (máximo 2MB).');
+                    profileUpload.value = '';
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    profileImg.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            } else {
+                // Si se cancela, mantener imagen anterior, no hacemos nada
+            }
+        });
+        
+        // Función para limpiar errores previos
+        function clearErrors() {
+            const errors = [nameError, emailError, passwordError, confirmError, dateError, countryError];
+            errors.forEach(err => { if(err) err.innerHTML = ''; });
+        }
+        
+        // Validaciones principales
+        function validateForm() {
+            let isValid = true;
+            clearErrors();
+            
+            // 1. Nombre completo (no vacío)
+            const fullname = fullnameInput.value.trim();
+            if (fullname === '') {
+                nameError.innerHTML = '⚠️ El nombre completo es obligatorio';
+                isValid = false;
+            } else if (fullname.length < 3) {
+                nameError.innerHTML = '⚠️ Ingresa un nombre válido (mínimo 3 caracteres)';
+                isValid = false;
+            }
+            
+            // 2. Email válido
+            const email = emailInput.value.trim();
+            const emailRegex = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+            if (email === '') {
+                emailError.innerHTML = '⚠️ El correo electrónico es requerido';
+                isValid = false;
+            } else if (!emailRegex.test(email)) {
+                emailError.innerHTML = '⚠️ Ingresa un correo electrónico válido (ej: nombre@dominio.com)';
+                isValid = false;
+            }
+            
+            // 3. Contraseña - mínimo 8 caracteres (requisito principal)
+            const password = passwordInput.value;
+            if (password === '') {
+                passwordError.innerHTML = '⚠️ La contraseña es obligatoria';
+                isValid = false;
+            } else if (password.length < 8) {
+                passwordError.innerHTML = '❌ La contraseña debe tener al menos 8 caracteres (requisito fundamental)';
+                isValid = false;
+            } else {
+                // validación extra: sin espacios
+                if (/\s/.test(password)) {
+                    passwordError.innerHTML = '⚠️ La contraseña no debe contener espacios';
+                    isValid = false;
+                }
+            }
+            
+            // 4. Confirmar contraseña (coincidencia)
+            const confirmPwd = confirmInput.value;
+            if (confirmPwd === '') {
+                confirmError.innerHTML = '⚠️ Confirma tu contraseña';
+                isValid = false;
+            } else if (password !== confirmPwd) {
+                confirmError.innerHTML = '❌ Las contraseñas no coinciden';
+                isValid = false;
+            } else if (password.length >= 8 && password !== confirmPwd) {
+                confirmError.innerHTML = '❌ No coinciden';
+                isValid = false;
+            }
+            
+            // 5. Fecha de nacimiento (no vacía y no futura)
+            let birthdate = birthdateInput.value;
+            if (birthdate === '') {
+                dateError.innerHTML = '⚠️ Selecciona tu fecha de nacimiento';
+                isValid = false;
+            } else {
+                const selectedDate = new Date(birthdate);
+                const today = new Date();
+                today.setHours(0,0,0,0);
+                if (selectedDate > today) {
+                    dateError.innerHTML = '⚠️ La fecha de nacimiento no puede ser futura';
+                    isValid = false;
+                }
+                // Edad mínima opcional (opcional pero evita años irreal, no requerido)
+                let minAgeDate = new Date();
+                minAgeDate.setFullYear(minAgeDate.getFullYear() - 120);
+                if (selectedDate < minAgeDate) {
+                    dateError.innerHTML = '⚠️ Por favor ingresa una fecha válida (mayor a 120 años no realista)';
+                    isValid = false;
+                }
+            }
+            
+            // 6. País con datalist (debe tener valor)
+            const country = countryInput.value.trim();
+            if (country === '') {
+                countryError.innerHTML = '⚠️ Selecciona o escribe tu país de residencia';
+                isValid = false;
+            } else if (country.length < 2) {
+                countryError.innerHTML = '⚠️ Ingresa un país válido';
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+        
+        // Evento submit principal
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            if (validateForm()) {
+                // Si todo es válido, mostrar mensaje de éxito y podríamos mostrar los datos
+                // Extra: Mostrar información resumida en un modal o alert con estilo
+                const selectedColor = favColorInput.value;
+                const userCountry = countryInput.value.trim();
+                const birth = birthdateInput.value;
+                
+                // La imagen puede ser la que el usuario subió o el placeholder,
+                // eso está integrado correctamente.
+                // Mensaje de registro exitoso (simulación)
+                alert(`✅ ¡Registro exitoso!\n\nBienvenido/a ${fullnameInput.value.trim()}.\n📧 Correo: ${emailInput.value.trim()}\n🌍 País: ${userCountry}\n🎨 Color favorito: ${selectedColor}\n🎂 Fecha de nacimiento: ${birth}\n🔐 Contraseña segura (mínimo 8 caracteres validado).\n\nLa foto de perfil ha sido ${profileUpload.files.length ? 'actualizada' : 'usada por defecto'} correctamente.`);
+                
+                // Podríamos resetear el formulario si se desea, pero mejor mantenemos.
+                // OPCIONAL: reiniciar campos? No se pide, pero si quieres limpiar descomenta:
+                // form.reset(); window.location.reload(); no hacer por UX
+                // Solo mostramos éxito.
+                console.log("Formulario enviado con datos válidos");
+            } else {
+                // Hacemos scroll al primer error encontrado para mejor UX
+                const firstError = document.querySelector('.error-msg:not(:empty)');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        });
+        
+        // Validación en tiempo real opcional para contraseña (mín 8 caracteres)
+        passwordInput.addEventListener('input', function() {
+            const pwd = passwordInput.value;
+            if (pwd.length > 0 && pwd.length < 8) {
+                passwordError.innerHTML = '🔒 La contraseña necesita al menos 8 caracteres';
+            } else if (pwd.length >= 8) {
+                if (passwordError.innerHTML.includes('8 caracteres') || passwordError.innerHTML.includes('mínimo')) {
+                    passwordError.innerHTML = '';
+                } else if (passwordError.innerHTML === '⚠️ La contraseña es obligatoria') {} // no limpiar si está vacío
+                else if (!passwordError.innerHTML.includes('coinciden') && pwd.length >= 8) {
+                    passwordError.innerHTML = '';
+                }
+            }
+            if (pwd === '') passwordError.innerHTML = '⚠️ La contraseña es obligatoria';
+        });
+        
+        confirmInput.addEventListener('input', function() {
+            const pwd = passwordInput.value;
+            const confirm = confirmInput.value;
+            if (confirm !== '' && pwd !== confirm) {
+                confirmError.innerHTML = '❌ Las contraseñas no coinciden';
+            } else if (confirm !== '' && pwd === confirm) {
+                confirmError.innerHTML = '';
+            } else if (confirm === '' && pwd !== '') {
+                confirmError.innerHTML = '⚠️ Confirma tu contraseña';
+            } else {
+                confirmError.innerHTML = '';
+            }
+        });
+        
+        // Ajustar fecha max dinámica (no futura)
+        const todayDate = new Date().toISOString().split('T')[0];
+        birthdateInput.setAttribute('max', todayDate);
+        
+        // Corregir validación de país en tiempo real simple
+        countryInput.addEventListener('input', function() {
+            if (countryInput.value.trim() !== '') {
+                countryError.innerHTML = '';
+            }
+        });
+        
+        // Validaciones en blur para nombre y email
+        fullnameInput.addEventListener('blur', function() {
+            if (fullnameInput.value.trim() === '') nameError.innerHTML = '⚠️ Nombre requerido';
+            else if (fullnameInput.value.trim().length < 3) nameError.innerHTML = '⚠️ Mínimo 3 caracteres';
+            else nameError.innerHTML = '';
+        });
+        emailInput.addEventListener('blur', function() {
+            const emailVal = emailInput.value.trim();
+            const emailRegexBlur = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+            if (emailVal === '') emailError.innerHTML = '⚠️ Correo obligatorio';
+            else if (!emailRegexBlur.test(emailVal)) emailError.innerHTML = '⚠️ Formato inválido (ejemplo@dominio.com)';
+            else emailError.innerHTML = '';
+        });
+        birthdateInput.addEventListener('blur', function() {
+            const bd = birthdateInput.value;
+            if (bd === '') dateError.innerHTML = '⚠️ Fecha de nacimiento requerida';
+            else {
+                const selDate = new Date(bd);
+                const todayLimit = new Date();
+                todayLimit.setHours(0,0,0,0);
+                if (selDate > todayLimit) dateError.innerHTML = '⚠️ Fecha no puede ser futura';
+                else dateError.innerHTML = '';
+            }
+        });
+        countryInput.addEventListener('blur', function() {
+            if (countryInput.value.trim() === '') countryError.innerHTML = '⚠️ El país es obligatorio';
+            else countryError.innerHTML = '';
+        });
+        
+        // Pequeño detalle: si el usuario no modifica la imagen, placeholder de internet permanece
+        // cumpliendo con "integración de una imagen de perfil (pueden usar un placeholder de internet)"
+        // Genial: la imagen por defecto es de picsum (placeholder real)
+    })();
+</script>
+</body>
+</html>
